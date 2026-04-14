@@ -1,0 +1,33 @@
+function validate()
+{
+    // Correctly fetching elements and trimming values
+    let fname = document.getElementById("fname").value.trim();
+    let lname = document.getElementById("lname").value.trim();
+    let phone = document.getElementById("Phone").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let pass = document.getElementById("pass").value.trim();
+    let age = document.getElementById("age").value.trim();
+
+    // Validations
+    if (fname === "") {
+        alert("Invalid first name");
+        return false;
+    }
+
+    if (phone.length !== 10) {
+        alert("Invalid number (must be 10 digits)");
+        return false;
+    }
+
+    if (pass.length <= 6) {
+        alert("Minimum 6 characters for password");
+        return false;
+    }
+
+    // Saving to Local Storage
+    localStorage.setItem("firstName", fname);
+    localStorage.setItem("userAge", age);
+
+    alert("Registration successful!");
+    return true; // Use true if you want the form to actually submit
+}
